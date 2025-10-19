@@ -13,13 +13,14 @@
     SF-IMAGE "image" 0
     SF-DRAWABLE "layer" 0
     ; Default value can be adjusted by modifying the first parameter to SF-ADJUSTMENT
-    SF-ADJUSTMENT "Stroke pixels" '(8 1 30 1 5 0 SF-SLIDER)
+    SF-ADJUSTMENT "Stroke pixels" '(4 1 30 1 5 0 SF-SLIDER)
+    SF-ADJUSTMENT "Opacity" '(100 1 100 1 5 0 SF-SLIDER)
     SF-STRING "Layer append value" "-str"
 )
 
 (script-fu-menu-register  "script-fu-stroke-text" "<Image>/Layer")
 
-(define (script-fu-stroke-text image layer steps layer-name)
+(define (script-fu-stroke-text image layer steps opacity layer-name)
     (let*   (
                 (vectors (car (gimp-path-new-from-text-layer image layer))) 
                 (in-w (car (gimp-image-get-width image)))
@@ -33,7 +34,7 @@
             )
 
     ; Create a new layer with the same dimensions as the image. 100% Opacity and Normal mode
-    (set! bg-layer (car (gimp-layer-new image in-w in-h layer-type new-name 100 LAYER-MODE-NORMAL)))
+    (set! bg-layer (car (gimp-layer-new image new-name in-w in-h layer-type opacity LAYER-MODE-NORMAL)))
 
     (gimp-context-push)
     (gimp-image-undo-group-start image)
@@ -44,7 +45,7 @@
     (gimp-image-select-item image CHANNEL-OP-REPLACE vectors)
     (gimp-selection-grow image steps)
     (gimp-drawable-edit-fill bg-layer FILL-BACKGROUND)
-    (plug-in-autocrop-layer RUN-NONINTERACTIVE image bg-layer)
+;   (plug-in-autocrop-layer RUN-NONINTERACTIVE image bg-layer)
     (gimp-image-merge-down image layer 0)
     (gimp-selection-none image)
 
@@ -53,4 +54,3 @@
     (gimp-displays-flush)
     )
 )
-
