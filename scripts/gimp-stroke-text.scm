@@ -45,7 +45,7 @@
     (gimp-image-select-item image CHANNEL-OP-REPLACE vectors)
     (gimp-selection-grow image steps)
     (gimp-drawable-edit-fill bg-layer FILL-BACKGROUND)
-;   (plug-in-autocrop-layer RUN-NONINTERACTIVE image bg-layer)
+    (gimp-image-autocrop-selected-layers image bg-layer)
     (gimp-image-merge-down image layer 0)
     (gimp-selection-none image)
 
